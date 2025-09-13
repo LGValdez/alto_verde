@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <menuitem
+        id="parent_menu_building_management"
+        name="Building Management"
+        sequence="300"
+        web_icon="building_management,static/description/icon.png"
+        groups="base.group_user"
+    />
+
+</odoo>

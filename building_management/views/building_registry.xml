@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="building_registry_view_form" model="ir.ui.view">
+        <field name="name">building.registry.view.form</field>
+        <field name="model">building.registry</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_open_expense_collector" string="Expense Collector"
+                            type="object" class="btn-primary" groups="base.group_system"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" required="True"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="total_square_meters"/>
+                    </group>
+                    <notebook>
+                        <page string="Apartments">
+                            <field name="apartment_ids" readonly="1">
+                                <list editable="bottom">
+                                    <field name="apartment_number"/>
+                                    <field name="owner_ids" widget="many2many_tags"/>
+                                    <field name="inhabitant_ids" widget="many2many_tags"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Expenses">
+                            <field name="expense_ids" readonly="1">
+                                <list editable="bottom">
+                                    <field name="description"/>
+                                    <field name="total_amount"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="building_registry_view_list" model="ir.ui.view">
+        <field name="name">building.registry.view.list</field>
+        <field name="model">building.registry</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="building_registry_action" model="ir.actions.act_window">
+        <field name="name">Building Registry</field>
+        <field name="res_model">building.registry</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{}</field>
+    </record>
+
+    <menuitem
+        name="Building Registry"
+        id="building_registry_menu"
+        action="building_registry_action"
+        parent="parent_menu_building_management"
+        sequence="1"/>
+
+</odoo>

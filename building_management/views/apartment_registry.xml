@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="apartment_registry_view_form" model="ir.ui.view">
+        <field name="name">apartment.registry.view.form</field>
+        <field name="model">apartment.registry</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="apartment_number" required="True"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="building_id" required="True"/>
+                        <field name="square_meters"/>
+                    </group>
+                    <notebook>
+                        <page string="Residents">
+                            <field name="resident_registry_ids">
+                                <list editable="bottom">
+                                    <field name="resident_id"/>
+                                    <field name="ownership_relation"/>
+                                    <field name="is_inhabitant"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Expense Invoices">
+                            <field name="invoice_ids" readonly="1" widget="one2many_list"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="apartment_registry_view_list" model="ir.ui.view">
+        <field name="name">apartment.registry.view.list</field>
+        <field name="model">apartment.registry</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="apartment_number"/>
+                <field name="building_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="apartment_registry_action" model="ir.actions.act_window">
+        <field name="name">Apartment Registry</field>
+        <field name="res_model">apartment.registry</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{}</field>
+    </record>
+
+    <menuitem
+        name="Apartment Registry"
+        id="apartment_registry_menu"
+        action="apartment_registry_action"
+        parent="parent_menu_building_management"
+        sequence="2"/>
+
+</odoo>

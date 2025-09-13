@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_building_registry_user,access_building_registry_user,model_building_registry,base.group_user,1,1,1,1
+access_apartment_registry_user,access_apartment_registry_user,model_apartment_registry,base.group_user,1,1,1,1
+access_resident_registry_user,access_resident_registry_user,model_resident_registry,base.group_user,1,1,1,1
+access_building_expense_user,access_building_expense_user,model_building_expense,base.group_user,1,1,1,1
+access_building_expense_line_user,access_building_expense_line_user,model_building_expense_line,base.group_user,1,1,1,1
+access_expense_collector_user,access_expense_collector_user,model_expense_collector,base.group_user,1,1,1,1
